@@ -3,12 +3,12 @@ import re
 
 #Palavras que fazem a vaga entrar (sem acento e minúsculas)
 PALAVRAS_QUE_ENTRAM = {
-    "fullstack", "junior", "react", "node",
+    "fullstack", "junior", "jr", "react", "node",
     "python", "typescript", "javascript", "java",
 }
 
 #Palavras que não entram na vaga
-PALAVRAS_BARRADAS = {"senior", "pleno", "especialista", "pl", "sn"}
+PALAVRAS_BARRADAS = {"senior", "sr", "pleno", "especialista", "pl", "sn"}
 
 def normalizar(texto):
     #Faz a verificação do dado que vem da internet

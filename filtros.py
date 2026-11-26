@@ -26,3 +26,13 @@ def separar_palavras(texto):
     texto = texto.replace("full stack", "fullstack")
     texto = texto.replace("full-stack", "fullstack")
     return set(re.findall(r"\w+", texto)) 
+
+def vaga_passa_no_filtro(ficha):
+    #.get e "or" protege os campos caso vier sem dados da internet (vazio)
+    texto = f"{ficha.get('titulo') or ''} {ficha.get('nivel') or ''}"
+    palavras = separar_palavras(texto)
+
+    # "&" mostra as palavras que existem nos dois SETS (interseção)
+    if palavras & PALAVRAS_BARRADAS:
+        return False
+    return bool(palavras & PALAVRAS_QUE_ENTRAM)

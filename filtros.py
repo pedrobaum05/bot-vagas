@@ -22,5 +22,7 @@ def normalizar(texto):
 
 def separar_palavras(texto):
     texto = normalizar(texto)
-    #Pega as palavras e números soltos e o set pega cada palavra/número e guarda inteiro
+    #Pega as variações de full stack e junta em uma palavra só
+    texto = texto.replace("full stack", "fullstack")
+    texto = texto.replace("full-stack", "fullstack")
     return set(re.findall(r"\w+", texto)) 

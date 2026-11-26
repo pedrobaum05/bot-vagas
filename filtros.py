@@ -1,4 +1,14 @@
 import unicodedata
+import re
+
+#Palavras que fazem a vaga entrar (sem acento e minúsculas)
+PALAVRAS_QUE_ENTRAM = {
+    "fullstack", "junior", "react", "node",
+    "python", "typescript", "javascript", "java",
+}
+
+#Palavras que não entram na vaga
+PALAVRAS_BARRADAS = {"senior", "pleno", "especialista", "pl", "sn"}
 
 def normalizar(texto):
     #Faz a verificação do dado que vem da internet
@@ -9,3 +19,8 @@ def normalizar(texto):
     texto = unicodedata.normalize("NFD", texto)
     #Mantem as letras e ignora caso venha com acentos
     return "".join(c for c in texto if unicodedata.category(c) != "Mn")
+
+def separar_palavras(texto):
+    texto = normalizar(texto)
+    #Pega as palavras e números soltos e o set pega cada palavra/número e guarda inteiro
+    return set(re.findall(r"\w+", texto)) 

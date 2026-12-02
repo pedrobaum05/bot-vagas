@@ -3,7 +3,7 @@ import re
 
 #Palavras que fazem a vaga entrar (sem acento e minúsculas)
 PALAVRAS_QUE_ENTRAM = {
-    "fullstack", "junior", "jr", "react", "node",
+    "fullstack", "junior", "jr", "react", "node", "backend",
     "python", "typescript", "javascript", "java",
 }
 
@@ -20,11 +20,22 @@ def normalizar(texto):
     #Mantem as letras e ignora caso venha com acentos
     return "".join(c for c in texto if unicodedata.category(c) != "Mn")
 
+VARIACOES = {
+    "full stack": "fullstack",
+    "full-stack": "fullstack",
+    "back-end": "backend",
+    "back end": "backend",
+    "Back-end": "backend",
+    "node.js": "node",
+    "nodejs": "node",
+    "react.js": "react",
+    "reactjs": "react",
+}
+
 def separar_palavras(texto):
     texto = normalizar(texto)
-    #Pega as variações de full stack e junta em uma palavra só
-    texto = texto.replace("full stack", "fullstack")
-    texto = texto.replace("full-stack", "fullstack")
+    for variacao, padrao in VARIACOES.items():
+        texto = texto.replace(variacao, padrao)
     return set(re.findall(r"\w+", texto)) 
 
 def vaga_passa_no_filtro(ficha):

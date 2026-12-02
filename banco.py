@@ -24,3 +24,24 @@ def criar_tabela():
     """)
     conexao.commit() #Confirma a mudança
     conexao.close() #Fecha
+
+def salvar_vaga(ficha):
+    conexao = conectar()
+    cursor = conexao.execute(
+        """
+        INSERT OR IGNORE INTO vagas (fonte, id_externo, titulo, link, nivel)
+        VALUES (?, ?, ?, ?, ?) 
+        """,
+        #Cada ? é uma vaga preenchida -  Os valores vão em uma tupla separado do comando principal
+        (
+            ficha["fonte"],
+            str(ficha["id_externo"]),
+            ficha.get("titulo"),
+            ficha.get("link"),
+            ficha.get("nivel"),
+        ),
+    )
+    conexao.commit()
+    foi_salva = cursor.rowcount == 1
+    conexao.close()
+    return foi_salva

@@ -45,3 +45,14 @@ def salvar_vaga(ficha):
     foi_salva = cursor.rowcount == 1
     conexao.close()
     return foi_salva
+
+def buscar_vagas_novas():
+    conexao = conectar()
+    conexao.row_factory = sqlite3.Row
+    cursor = conexao.execute(
+        "SELECT id, titulo, link, nivel FROM vagas WHERE enviada = 0"
+    )
+    #Traz todas linhas(vagas) de uma vez, vira um dicionário simples
+    vagas = [dict(linha) for linha in cursor.fetchall()] 
+    conexao.close()
+    return vagas

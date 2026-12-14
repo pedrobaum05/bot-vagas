@@ -56,3 +56,14 @@ def buscar_vagas_novas():
     vagas = [dict(linha) for linha in cursor.fetchall()] 
     conexao.close()
     return vagas
+
+def marcar_como_enviada(id_vaga):
+    conexao = conectar()
+
+    #Recebe o comando e o ID vem separado 
+    conexao.execute(
+        "UPDATE vagas SET enviada = 1 WHERE id = ?",
+        (id_vaga,),
+    )
+    conexao.commit()
+    conexao.close()    

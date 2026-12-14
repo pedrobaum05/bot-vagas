@@ -42,3 +42,18 @@ def enviar_texto(texto):
         return False
 
     return True
+
+
+def enviar_vaga(vaga):
+    #Verifica se o link é seguro ou não 
+    if not link_e_seguro(vaga.get("link")):
+        print("Vaga pulada: link fora da lista permitida.")
+        return False
+
+    #Monta a mensagem da vaga que vai ser enviado
+    titulo = vaga.get("titulo") or "Sem Título"
+    nivel = vaga.get("nivel") or "não informado"
+    texto = f"{titulo}\nNível: {nivel}\n{vaga['link']}"
+
+    #Envia a mensagem - VAGA
+    return enviar_texto(texto)

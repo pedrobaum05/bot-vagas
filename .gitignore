@@ -10,3 +10,6 @@ __pycache__/
 
 # Banco de dados local
 *.db
+
+# Logs locais
+*.log

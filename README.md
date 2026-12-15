@@ -21,3 +21,11 @@ Pratiquei o fluxo de Git: branch por fase, commits pequenos com mensagens claras
 - O SQLite é um banco de dados em um único arquivo. Ele já vem com o Python pelo módulo sqlite3, sem instalar nada.
 - O banco tem UNIQUE (fonte, id_externo) e uso INSERT OR IGNORE: uma vaga repetida é ignorada, sem erro e sem duplicata.
 - O coletar.py junta as três peças: o scraper busca, o filtro barra o que não serve e o banco salva só as vagas novas.
+
+## Fase 4: envio automático das vagas (feature/agendamento)
+
+- O `enviar_novas.py` lê do banco as vagas com `enviada = 0`, envia no Telegram e só marca `enviada = 1` se o envio deu certo, para nunca repetir.
+- O `link_e_seguro` (no `enviar.py`) só deixa passar links que **começam** com um endereço da lista `DOMINIOS_PERMITIDOS`. Uso `startswith` e não `in`, porque o `in` aceitaria um link malicioso com o endereço bom escondido no meio.
+- O `enviar_texto` não imprime o erro do `requests`, porque ele pode mostrar a URL e usa `timeout` para não ficar esperando para sempre.
+- O `rodar_envio.bat` roda o `coletar.py` (busca, filtra e salva vagas novas) e depois o `enviar_novas.py` (entrega a fila), sempre com o Python do `.venv`.
+- O Agendador de Tarefas do Windows chama o `rodar_envio.bat` todo dia às 09:00 e o resumo de cada execução fica no `envio.log`.

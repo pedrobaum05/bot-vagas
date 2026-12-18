@@ -5,7 +5,7 @@ const PORT = 3000;
 
 // Acessando o endereço /, automaticamente vai receber uma mensagemf
 app.get("/", (req: Request, res: Response) => {
-    res.send("Olá! A API do bot de vagas está on. ")
+    res.send("Olá! API do bot de vagas está on. ")
 });
 
 // Só vai receber/aceitar os pedidos que vierem só desse endereço

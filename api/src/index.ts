@@ -1,6 +1,6 @@
 import express, { Request, Response } from "express";
 import { listarVagas } from "./banco";
-import { Resposta, Vaga } from "./tipos";
+import { Nivel, NIVEIS_PERMITIDOS, Resposta, Vaga } from "./tipos";
 
 const app = express();
 const PORT = 3000;
@@ -10,10 +10,22 @@ app.get("/", (req: Request, res: Response) => {
     res.send("Olá! API do bot de vagas está on. ")
 });
 
+function ehNivelValido(valor: unknown): valor is Nivel {
+    return typeof valor === "string" && (NIVEIS_PERMITIDOS as string[]).includes(valor);
+}
+
 //Vai acessar as vagas do banco e vai devolver no formato JSON
 app.get("/vagas", (req: Request, res: Response) => {
+    const nivelPedido = req.query.nivel;
+
+    // Aparecer 'nivel', só vai passar se estiver permitida na lista
+    if (nivelPedido !== undefined && !ehNivelValido(nivelPedido)) {
+        res.status(400).json({ erro: "Nível inválido.", permitidos: NIVEIS_PERMITIDOS });
+        return;
+    }
+
     try {
-        const vagas = listarVagas();
+        const vagas = listarVagas(nivelPedido);
         const resposta: Resposta<Vaga> = { dados: vagas, total: vagas.length };
         res.json(resposta);
     } catch (erro) {

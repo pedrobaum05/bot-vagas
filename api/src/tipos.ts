@@ -16,3 +16,21 @@ export interface Resposta<T> {
     dados: T[];
     total: number;
 }
+
+export type Nivel = 
+ | "junior"
+ | "pleno"
+ | "senior"
+ | "especialista"
+ | "estagio"
+ | "desconhecido";
+
+ // Verifica os dados via lista que vao ser permitidos para passar na URL
+export const NIVEIS_PERMITIDOS: Nivel[] = [
+    "junior",
+    "pleno",
+    "senior",
+    "especialista",
+    "estagio",
+    "desconhecido",
+];

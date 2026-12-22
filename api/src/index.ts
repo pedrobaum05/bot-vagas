@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import { listarVagas } from "./banco";
 import { Nivel, NIVEIS_PERMITIDOS, Resposta, Vaga } from "./tipos";
+import { exigirChave } from "./seguranca"; 
 
 const app = express();
 const PORT = 3000;
@@ -15,7 +16,7 @@ function ehNivelValido(valor: unknown): valor is Nivel {
 }
 
 //Vai acessar as vagas do banco e vai devolver no formato JSON
-app.get("/vagas", (req: Request, res: Response) => {
+app.get("/vagas", exigirChave, (req: Request, res: Response) => {
     const nivelPedido = req.query.nivel;
 
     // Aparecer 'nivel', só vai passar se estiver permitida na lista

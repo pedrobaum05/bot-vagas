@@ -1,0 +1,11 @@
+# Peças baixadas pelo npm (podem ser recriadas com "npm install")
+node_modules/
+
+# Segredos: nunca vão para o Git
+.env
+
+# Código traduzido para JavaScript (será criado mais tarde)
+dist/
+
+# Logs
+*.log

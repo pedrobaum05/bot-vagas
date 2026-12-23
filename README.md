@@ -29,3 +29,11 @@ Pratiquei o fluxo de Git: branch por fase, commits pequenos com mensagens claras
 - O `enviar_texto` não imprime o erro do `requests`, porque ele pode mostrar a URL e usa `timeout` para não ficar esperando para sempre.
 - O `rodar_envio.bat` roda o `coletar.py` (busca, filtra e salva vagas novas) e depois o `enviar_novas.py` (entrega a fila), sempre com o Python do `.venv`.
 - O Agendador de Tarefas do Windows chama o `rodar_envio.bat` todo dia às 09:00 e o resumo de cada execução fica no `envio.log`.
+
+## Fase 5: API configurada em TypeScript (feature/ts-api)
+
+- Configurei o TypeScript na pasta `api`: Desenvolvi em TypeScript, o `tsc` traduz para JavaScript (pasta `dist`) e o Node roda o JavaScript, com os atalhos `npm run build` e `npm start`.
+- A interface `Vaga` é o molde da vaga, igual à tabela do banco. O `readonly` trava campos como `fonte` contra alterações, e o generic `Resposta<T>` é uma embalagem reutilizável (`dados` e `total`) em que escolho o conteúdo na hora, como `Resposta<Vaga>`.
+- A API só lê o banco (`readOnly: true`), por privilégio mínimo. Ela recebe pedidos, como `GET /vagas`, mas nunca altera as vagas.
+- A entrada é validada: o nível da URL só passa se estiver numa lista permitida, e o valor vai para o SQL pelo `?`.
+- Testei a rota: sem a chave certa devolve 401, nível inválido devolve 400 e tudo certo devolve 200.

@@ -2,6 +2,7 @@
 
 import requests
 import time
+from datetime import datetime, timedelta, timezone
 
 #Endereço da API que vai direto para o repositório das vagas 
 URL = "https://api.github.com/repos/backend-br/vagas/issues"
@@ -20,7 +21,7 @@ NIVEIS = {
 }
 
 def buscar_vagas(pagina=1): #Valor padrão da busca de vagas 
-    params = {"state": "open", "per_page": 3, "page": pagina}
+    params = {"state": "open", "per_page": 30, "page": pagina}
     try:
         resposta = requests.get(URL, params=params, headers=HEADERS, timeout=10)
     except requests.exceptions.Timeout:
@@ -42,7 +43,19 @@ def e_vaga_valida(vaga_bruta):
     #ISSUES vai fixar as regras
     if vaga_bruta.get("number") in ISSUES_FIXAS:
         return False
+    if not e_recente(vaga_bruta):
+        return False
     return True
+
+DIAS_MAXIMOS = 30
+
+def e_recente(vaga_bruta):
+    try:
+        criada_em = datetime.fromisoformat(vaga_bruta.get("created_at", ""))
+    except (ValueError, TypeError):
+        return False
+    limite = datetime.now(timezone.utc) - timedelta(days=DIAS_MAXIMOS)
+    return criada_em >= limite
 
 def extrair_nivel(vaga_bruta):
     #Faz a função de procurar nas etiquetas de níveis(cargo),se possui algum nível conhecido/disponível

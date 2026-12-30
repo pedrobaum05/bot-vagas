@@ -41,6 +41,10 @@ def enviar_texto(texto):
         print("Erro de conexao ao falar com o Telegram.")
         return False
 
+    if resposta.status_code != 200:
+        print(f"O telegram recusou a mensagem: {resposta.status_code}")
+        return False
+
     return True
 
 

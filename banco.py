@@ -25,8 +25,16 @@ def criar_tabela():
     conexao.commit() #Confirma a mudança
     conexao.close() #Fecha
 
+def titulo_repetido(conexao, titulo):
+    #Verifica se a vaga que vai ser salva não possui o mesmo titulo
+    cursor = conexao.execute("SELECT 1 FROM vagas WHERE titulo = ? LIMIT 1", (titulo,))
+    return cursor.fetchone() is not None
+
 def salvar_vaga(ficha):
     conexao = conectar()
+    if titulo_repetido(conexao, ficha.get("titulo")):
+        conexao.close()
+        return False
     cursor = conexao.execute(
         """
         INSERT OR IGNORE INTO vagas (fonte, id_externo, titulo, link, nivel)

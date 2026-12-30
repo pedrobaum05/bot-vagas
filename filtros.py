@@ -4,7 +4,7 @@ import re
 #Palavras que fazem a vaga entrar (sem acento e minúsculas)
 PALAVRAS_QUE_ENTRAM = {
     "fullstack", "junior", "jr", "react", "node", "backend",
-    "python", "typescript", "javascript", "java",
+    "python", "typescript", "javascript", "java", "pm",
 }
 
 #Palavras que não entram na vaga
@@ -30,6 +30,8 @@ VARIACOES = {
     "nodejs": "node",
     "react.js": "react",
     "reactjs": "react",
+    "product manager": "pm",
+    "gerente de produto": "pm",
 }
 
 def separar_palavras(texto):

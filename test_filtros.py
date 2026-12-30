@@ -15,3 +15,11 @@ def test_abreviacao_pl_fica_de_fora():
 def test_vaga_de_outra_area_fica_de_fora():
     ficha = {"titulo": "Designer Gráfico", "nivel": "desconhecido"}
     assert vaga_passa_no_filtro(ficha) is False
+
+def test_product_manager_entra():
+    ficha = {"titulo": "Product Manager Júnior", "nivel": "junior"}
+    assert vaga_passa_no_filtro(ficha)is True
+
+def test_product_manager_senior_fica_de_fora():
+    ficha = {"titulo": "Gerente de Produto Sênior", "nivel": "senior"}
+    assert vaga_passa_no_filtro(ficha)is False

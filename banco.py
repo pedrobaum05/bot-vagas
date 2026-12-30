@@ -75,3 +75,10 @@ def marcar_como_enviada(id_vaga):
     )
     conexao.commit()
     conexao.close()    
+
+def marcar_como_barrada(id_vaga):
+    #enviada = 2 significa que o link já foi verificado e está fora da lista
+    conexao = conectar()
+    conexao.execute("UPDATE vagas SET enviada = 2 WHERE id = ?", (id_vaga),)
+    conexao.commit()
+    conexao.close()
